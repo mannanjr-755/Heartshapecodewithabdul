@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Forever - Custom Text</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* --- Base page --- */
+    body {
+      background: #000;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* --- Control Panel (The Input & Button) --- */
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(234, 128, 176, 0.3);
+    }
+
+    input#userText {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      width: 200px;
+      font-size: 1rem;
+    }
+
+    button#updateBtn {
+      padding: 10px 25px;
+      border-radius: 25px;
+      border: none;
+      background: #ea80b0;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button#updateBtn:hover {
+      background: #ff4d94;
+      box-shadow: 0 0 15px #ea80b0;
+    }
+
+    /* --- Quick links --- */
+    .quick-link {
+      position: fixed;
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      z-index: 999;
+      background: #696969;
+      border-radius: 50%;
+      padding: 1px;
+      text-align: center;
+      color: #ddd;
+      text-decoration: none;
+      line-height: 35px;
+      font-size: 13px;
+    }
+    .quick-link:nth-of-type(1) { top: 10%; }
+    .quick-link:nth-of-type(2) { top: 4%; }
+
+    /* --- Love words --- */
+    #ui .love {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -225px 0 0 -225px;
+      --i: 1;
+    }
+
+    #ui .love_word {
+      color: #ea80b0;
+      font-size: 1.4rem;
+      transform: translateY(-100%) rotateZ(-30deg);
+      text-shadow: 0 0 10px #fff;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      transition: all 0.5s ease; /* Smooth text change */
+    }
+
+    #ui .love_horizontal {
+      animation: horizontal 10000ms infinite alternate ease-in-out;
+      animation-delay: calc(var(--i) * -300ms);
+    }
+    #ui .love_vertical {
+      animation: vertical 20000ms infinite linear;
+      animation-delay: calc(var(--i) * -300ms);
+    }
+
+    /* --- Animations --- */
+    @keyframes horizontal {
+      from { transform: translateX(0px); }
+      to   { transform: translateX(450px); }
+    }
+    @keyframes vertical {
+      0%   { transform: translateY(180px); }
+      18%  { transform: translateY(0px); }
+      25%  { transform: translateY(112.5px); }
+      32%  { transform: translateY(0px); }
+      50%  { transform: translateY(180px); }
+      75%  { transform: translateY(450px); }
+      100% { transform: translateY(180px); }
+    }
+
+    @media (max-width: 600px) {
+      input#userText { width: 120px; }
+      @keyframes horizontal {
+        from { transform: translateX(50px); }
+        to   { transform: translateX(250px); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <input type="text" id="userText" placeholder="Write something..." maxlength="20">
+    <button id="updateBtn">Change Text</button>
+  </div>
+
+  <div id="ui"></div>
+
+  <script>
+    const N = 100;
+    const ui = document.getElementById('ui');
+    const inputField = document.getElementById('userText');
+    const updateBtn = document.getElementById('updateBtn');
+
+    // Create the elements initially
+    for (let i = 1; i <= N; i++) {
+      const love = document.createElement('div');
+      love.className = 'love';
+      love.style.setProperty('--i', i);
+
+      const h = document.createElement('div');
+      h.className = 'love_horizontal';
+
+      const v = document.createElement('div');
+      v.className = 'love_vertical';
+
+      const word = document.createElement('div');
+      word.className = 'love_word';
+      word.textContent = 'I love you'; // Default text
+
+      v.appendChild(word);
+      h.appendChild(v);
+      love.appendChild(h);
+      ui.appendChild(love);
+    }
+
+    // Function to update the text
+    updateBtn.addEventListener('click', () => {
+      const newText = inputField.value.trim();
+      
+      if (newText !== "") {
+        const allWords = document.querySelectorAll('.love_word');
+        allWords.forEach(word => {
+          word.textContent = newText;
+        });
+        inputField.value = ""; // Clear input after clicking
+      }
+    });
+
+    // Also allow pressing "Enter" to update
+    inputField.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        updateBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
